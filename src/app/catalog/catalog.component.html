@@ -3,8 +3,13 @@
   track $index - use it when you do not have a unique id and you are sure that the array order does not change
   track product - last resort, less performant
   -->
-  @for (product of products; track product.id) {
-    <li>
+  @for (
+    product of products;
+    track product.id;
+    let index = $index, count = $count, even = $even, odd = $odd, first = $first, last = $last
+  ) {
+    <li [class.top]="first" [class.grayBg]="odd">
+      Product {{ index + 1 }} of {{ count }}
       <bot-product-details [product]="product" />
     </li>
   }
