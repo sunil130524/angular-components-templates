@@ -10,19 +10,17 @@ import { CartService } from '../cart.service';
   styleUrl: './product-details.component.css'
 })
 export class ProductDetailsComponent {
-  product = input.required<IProduct>();
+  product = input<any>();
   availableInventory = signal(5);
 
-  constructor(private cartService: CartService) {
-
-  }
+  constructor(private cartService: CartService) { }
 
   getImageUrl(product: IProduct) {
     return '/images/robot-parts/' + product.imageName;
   }
 
-  addToCart(event: MouseEvent) {
-    setTimeout(() => this.availableInventory.update((p) => p - 1), 100);
+  addToCart() {
+    this.availableInventory.update((p) => p - 1);
     this.cartService.addToCart(this.product());
   }
 
