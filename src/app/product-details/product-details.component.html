@@ -3,7 +3,26 @@
   <div>
     <h2>{{ product().name }}</h2>
     <p>{{ product().description }}</p>
-    <p>Part Type: {{ product().category }}</p>
+    <p>
+      Part Type:
+      @switch (product().category) {
+        @case ("heads") {
+          <span>Head</span>
+        }
+        @case ("arms") {
+          <span>Arm</span>
+        }
+        @case ("bases") {
+          <span>Base</span>
+        }
+        @case ("torsos") {
+          <span>Torso</span>
+        }
+        @default {
+          <span>product().category</span>
+        }
+      }
+    </p>
     @if (product().productNotes; as notes) {
       <p>Product Details: {{ notes }}</p>
     }
