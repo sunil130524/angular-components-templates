@@ -1,7 +1,11 @@
 <ul>
+  <!--
+  track $index - use it when you do not have a unique id and you are sure that the array order does not change
+  track product - last resort, less performant
+  -->
   @for (product of products; track product.id) {
-  <li>
-    <bot-product-details [product]="product" />
-  </li>
+    <li>
+      <bot-product-details [product]="product" />
+    </li>
   }
 </ul>
