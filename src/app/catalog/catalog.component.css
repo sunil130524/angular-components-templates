@@ -13,3 +13,10 @@ li {
 .grayBg {
   background-color: #eee;
 }
+
+button.cta {
+  padding: 10px;
+  width: 100px;
+  display: block;
+  margin: 10px auto;
+}
