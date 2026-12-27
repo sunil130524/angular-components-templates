@@ -8,23 +8,7 @@
     <p>{{ p.description }}</p>
     <p>
       Part Type:
-      @switch (p.category) {
-        @case ("heads") {
-          <span>Head</span>
-        }
-        @case ("arms") {
-          <span>Arm</span>
-        }
-        @case ("bases") {
-          <span>Base</span>
-        }
-        @case ("torsos") {
-          <span>Torso</span>
-        }
-        @default {
-          <span>p.category</span>
-        }
-      }
+      <span>{{ p.category | categoryToPartType: true }}</span>
     </p>
     @if (p.productNotes; as notes) {
       <p>Product Details: {{ notes }}</p>

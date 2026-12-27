@@ -2,10 +2,11 @@ import { Component, signal, input } from '@angular/core';
 import { IProduct } from '../product.model';
 import { CurrencyPipe, I18nPluralPipe, NgClass } from '@angular/common';
 import { CartService } from '../cart.service';
+import { CategoryToPartTypePipe } from '../category-to-part-type-pipe';
 
 @Component({
   selector: 'bot-product-details',
-  imports: [CurrencyPipe, NgClass, I18nPluralPipe],
+  imports: [CurrencyPipe, NgClass, I18nPluralPipe, CategoryToPartTypePipe],
   templateUrl: './product-details.component.html',
   styleUrl: './product-details.component.css',
 })
