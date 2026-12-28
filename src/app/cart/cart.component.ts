@@ -13,7 +13,7 @@ export class CartComponent {
   cartItems: Signal<IProduct[]>;
 
   constructor(private cartService: CartService) {
-    this.cartItems = this.cartService.cart;
+    this.cartItems = this.cartService.cartItemsGrouped;
   }
 
   removeFromCart(product: IProduct) {
