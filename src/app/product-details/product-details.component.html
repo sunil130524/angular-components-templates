@@ -19,6 +19,13 @@
         {{ availableInventory() | i18nPlural: inventoryMap }}
       </span>
     </p>
+    <div>
+      <div>Rating: {{ rating() }}</div>
+      <bot-slider
+        [(sliderValue)]="rating"
+        (sliderValueChange)="OnSliderChange($event)"
+      />
+    </div>
   </div>
 </div>
 <div class="price">
