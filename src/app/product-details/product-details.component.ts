@@ -1,4 +1,4 @@
-import { Component, signal, input } from '@angular/core';
+import { Component, signal, input, output } from '@angular/core';
 import { IProduct } from '../product.model';
 import { CurrencyPipe, I18nPluralPipe, NgClass } from '@angular/common';
 import { CategoryToPartTypePipe } from '../category-to-part-type-pipe';
@@ -11,7 +11,12 @@ import { CategoryToPartTypePipe } from '../category-to-part-type-pipe';
 })
 export class ProductDetailsComponent {
   product = input.required<IProduct>();
+  displayType = input<'shop' | 'cart'>('shop');
+  addToCart = output<IProduct>();
+  removeFromCart = output<IProduct>();
+
   availableInventory = signal(5);
+
   inventoryMap = {
     '=0': 'Out of stock!',
     '=1': 'Only 1 left!',
@@ -27,5 +32,13 @@ export class ProductDetailsComponent {
 
   getPriceClasses() {
     return { strikethrough: this.product().discount > 0 };
+  }
+
+  add() {
+    this.addToCart.emit(this.product());
+  }
+
+  remove() {
+    this.removeFromCart.emit(this.product());
   }
 }

@@ -10,9 +10,11 @@
   ) {
     <li [class.top]="first" [class.grayBg]="odd">
       Product {{ index + 1 }} of {{ count }}
-      <bot-product-details [product]="product">
-        <button class="cta" (click)="addToCart(product)">Buy</button>
-      </bot-product-details>
+      <bot-product-details
+        [product]="product"
+        displayType="shop"
+        (addToCart)="addToCart($event)"
+      />
     </li>
   }
 </ul>
